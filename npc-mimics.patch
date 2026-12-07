@@ -1,0 +1,96 @@
+diff --git a/src/item-data.mjs b/src/item-data.mjs
+index 47aa023..1a49236 100644
+--- a/src/item-data.mjs
++++ b/src/item-data.mjs
+@@ -128,7 +128,8 @@ function applyReview(record, raw, pilot, defaults, sliceKey = 'items') {
+     record.fields[name] = entry;
+   }
+   for (const [name, value] of Object.entries(pilot.fields)) {
+-    assert.equal(raw[name], value, pilot.key + '.' + name);
++    const extracted = isItem ? raw[name] : numericValue(name, raw[name]);
++    assert.equal(extracted, value, pilot.key + '.' + name);
+     assign(name, field('verified', [method, dispatch, sliceKey].filter(Boolean), value));
+   }
+   for (const [name, value] of Object.entries(pilot.inherited ?? {})) {
+diff --git a/config/npc-1.4.6.1.json b/config/npc-1.4.6.1.json
+index ac7775e..76f97e6 100644
+--- a/config/npc-1.4.6.1.json
++++ b/config/npc-1.4.6.1.json
+@@ -134,6 +134,57 @@
+         "scale",
+         "alpha",
+         "boss",
++        "friendly",
++        "noGravity",
++        "lavaImmune"
++      ]
++    },
++    {
++      "key": "PresentMimic",
++      "id": 341,
++      "zh": "礼物宝箱怪",
++      "fields": {
++        "width": 24,
++        "height": 24,
++        "aiStyle": 25,
++        "damage": 100,
++        "defense": 32,
++        "lifeMax": 900,
++        "knockBackResist": 0.25,
++        "value": 2000
++      },
++      "defaults": [
++        "npcSlots",
++        "scale",
++        "alpha",
++        "boss",
++        "friendly",
++        "noGravity",
++        "lavaImmune"
++      ]
++    },
++    {
++      "key": "IceMimic",
++      "id": 629,
++      "zh": "冰雪宝箱怪",
++      "fields": {
++        "width": 24,
++        "height": 24,
++        "aiStyle": 25,
++        "damage": 80,
++        "defense": 30,
++        "lifeMax": 500,
++        "knockBackResist": 0.3,
++        "value": 100000,
++        "rarity": 4,
++        "coldDamage": true
++      },
++      "defaults": [
++        "npcSlots",
++        "scale",
++        "alpha",
++        "boss",
++        "friendly",
+         "noGravity",
+         "lavaImmune"
+       ]
+diff --git a/tests/wiki.test.lua b/tests/wiki.test.lua
+index 7a28a1c..b9f823a 100644
+--- a/tests/wiki.test.lua
++++ b/tests/wiki.test.lua
+@@ -85,7 +85,15 @@ assert(contains(butterfly, '接触伤害|td|0') and contains(butterfly, '无视
+ assert(contains(butterfly, '免疫岩浆|td|是') and contains(butterfly, '捕捉产物物品 ID|td|4961'))
+ local mimic = npc({['实体']='Mimic'})
+ assert(contains(mimic, '宝箱怪') and contains(mimic, '稀有度编号|td|4'))
++assert(contains(mimic, '接触伤害|td|80'))
+ assert(contains(mimic, '掉落金钱基数|td|10 金'))
++local iceMimic = npc({['实体']='IceMimic'})
++assert(contains(iceMimic, '冰雪宝箱怪') and contains(iceMimic, 'ID|td|629'))
++assert(contains(iceMimic, '接触伤害|td|80') and contains(iceMimic, '友方|td|否'))
++local presentMimic = npc({['实体']='PresentMimic'})
++assert(contains(presentMimic, '礼物宝箱怪') and contains(presentMimic, 'ID|td|341'))
++assert(contains(presentMimic, '生命值|td|900') and contains(presentMimic, '接触伤害|td|100'))
++assert(contains(presentMimic, '掉落金钱基数|td|20 银'))
+ assert(contains(npc({['实体']='NoSuchNpc'}), '缺失或格式不符'))
+ assert(calls['Data:NPC/KingSlime.json'] == 1 and npc({['实体']='KingSlime'}) == king)
+ assert(data.npc('../Item/Wood') == nil)
