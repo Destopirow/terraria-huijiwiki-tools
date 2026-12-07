@@ -1,0 +1,51 @@
+diff --git a/config/npc-1.4.6.1.json b/config/npc-1.4.6.1.json
+index 76f97e6..24c4cea 100644
+--- a/config/npc-1.4.6.1.json
++++ b/config/npc-1.4.6.1.json
+@@ -163,6 +163,31 @@
+         "lavaImmune"
+       ]
+     },
++    {
++      "key": "BigMimicHallow",
++      "id": 475,
++      "zh": "神圣宝箱怪",
++      "fields": {
++        "width": 28,
++        "height": 44,
++        "aiStyle": 87,
++        "damage": 90,
++        "defense": 34,
++        "lifeMax": 3500,
++        "knockBackResist": 0.1,
++        "value": 30000,
++        "rarity": 5
++      },
++      "defaults": [
++        "npcSlots",
++        "scale",
++        "alpha",
++        "boss",
++        "friendly",
++        "noGravity",
++        "lavaImmune"
++      ]
++    },
+     {
+       "key": "IceMimic",
+       "id": 629,
+diff --git a/tests/wiki.test.lua b/tests/wiki.test.lua
+index b9f823a..6ec98c3 100644
+--- a/tests/wiki.test.lua
++++ b/tests/wiki.test.lua
+@@ -94,6 +94,10 @@ local presentMimic = npc({['实体']='PresentMimic'})
+ assert(contains(presentMimic, '礼物宝箱怪') and contains(presentMimic, 'ID|td|341'))
+ assert(contains(presentMimic, '生命值|td|900') and contains(presentMimic, '接触伤害|td|100'))
+ assert(contains(presentMimic, '掉落金钱基数|td|20 银'))
++local hallowedMimic = npc({['实体']='BigMimicHallow'})
++assert(contains(hallowedMimic, '神圣宝箱怪') and contains(hallowedMimic, 'ID|td|475'))
++assert(contains(hallowedMimic, '生命值|td|3500') and contains(hallowedMimic, '接触伤害|td|90'))
++assert(contains(hallowedMimic, '防御力|td|34') and contains(hallowedMimic, '掉落金钱基数|td|3 金'))
+ assert(contains(npc({['实体']='NoSuchNpc'}), '缺失或格式不符'))
+ assert(calls['Data:NPC/KingSlime.json'] == 1 and npc({['实体']='KingSlime'}) == king)
+ assert(data.npc('../Item/Wood') == nil)
