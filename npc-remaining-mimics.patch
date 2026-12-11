@@ -1,0 +1,114 @@
+diff --git a/config/npc-1.4.6.1.json b/config/npc-1.4.6.1.json
+index cba257f..381cf32 100644
+--- a/config/npc-1.4.6.1.json
++++ b/config/npc-1.4.6.1.json
+@@ -188,6 +188,31 @@
+         "lavaImmune"
+       ]
+     },
++    {
++      "key": "BigMimicCrimson",
++      "id": 474,
++      "zh": "猩红宝箱怪",
++      "fields": {
++        "width": 28,
++        "height": 44,
++        "aiStyle": 87,
++        "damage": 90,
++        "defense": 34,
++        "lifeMax": 3500,
++        "knockBackResist": 0.1,
++        "value": 30000,
++        "rarity": 5
++      },
++      "defaults": [
++        "npcSlots",
++        "scale",
++        "alpha",
++        "boss",
++        "friendly",
++        "noGravity",
++        "lavaImmune"
++      ]
++    },
+     {
+       "key": "BigMimicHallow",
+       "id": 475,
+@@ -213,6 +238,56 @@
+         "lavaImmune"
+       ]
+     },
++    {
++      "key": "BigMimicJungle",
++      "id": 476,
++      "zh": "丛林宝箱怪",
++      "fields": {
++        "width": 28,
++        "height": 44,
++        "aiStyle": 87,
++        "damage": 90,
++        "defense": 34,
++        "lifeMax": 3500,
++        "knockBackResist": 0.1,
++        "value": 30000,
++        "rarity": 5
++      },
++      "defaults": [
++        "npcSlots",
++        "scale",
++        "alpha",
++        "boss",
++        "friendly",
++        "noGravity",
++        "lavaImmune"
++      ]
++    },
++    {
++      "key": "StatueMimic",
++      "id": 690,
++      "zh": "雕像",
++      "fields": {
++        "width": 28,
++        "height": 38,
++        "aiStyle": 126,
++        "damage": 40,
++        "defense": 10,
++        "lifeMax": 400,
++        "knockBackResist": 0,
++        "npcSlots": 0,
++        "lavaImmune": true,
++        "immortal": true,
++        "dontTakeDamage": true
++      },
++      "defaults": [
++        "value",
++        "scale",
++        "alpha",
++        "boss",
++        "friendly"
++      ]
++    },
+     {
+       "key": "IceMimic",
+       "id": 629,
+diff --git a/tests/wiki.test.lua b/tests/wiki.test.lua
+index 87d36dd..2b26c6f 100644
+--- a/tests/wiki.test.lua
++++ b/tests/wiki.test.lua
+@@ -101,6 +101,16 @@ assert(contains(hallowedMimic, '防御力|td|34') and contains(hallowedMimic, '
+ local corruptMimic = npc({['实体']='BigMimicCorruption'})
+ assert(contains(corruptMimic, '腐化宝箱怪') and contains(corruptMimic, 'ID|td|473'))
+ assert(contains(corruptMimic, '生命值|td|3500') and contains(corruptMimic, '接触伤害|td|90'))
++local crimsonMimic = npc({['实体']='BigMimicCrimson'})
++assert(contains(crimsonMimic, '猩红宝箱怪') and contains(crimsonMimic, 'ID|td|474'))
++assert(contains(crimsonMimic, '生命值|td|3500') and contains(crimsonMimic, '接触伤害|td|90'))
++local jungleMimic = npc({['实体']='BigMimicJungle'})
++assert(contains(jungleMimic, '丛林宝箱怪') and contains(jungleMimic, 'ID|td|476'))
++assert(contains(jungleMimic, '生命值|td|3500') and contains(jungleMimic, '接触伤害|td|90'))
++local statueMimic = npc({['实体']='StatueMimic'})
++assert(contains(statueMimic, '雕像') and contains(statueMimic, 'ID|td|690'))
++assert(contains(statueMimic, '生命值|td|400') and contains(statueMimic, '接触伤害|td|40'))
++assert(contains(statueMimic, 'NPC 槽位占用|td|0') and contains(statueMimic, '免疫岩浆|td|是'))
+ assert(contains(npc({['实体']='NoSuchNpc'}), '缺失或格式不符'))
+ assert(calls['Data:NPC/KingSlime.json'] == 1 and npc({['实体']='KingSlime'}) == king)
+ assert(data.npc('../Item/Wood') == nil)
